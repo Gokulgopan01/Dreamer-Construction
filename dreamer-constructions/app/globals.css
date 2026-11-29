@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0a0a09;
+    --bg-secondary: #141411;
+    --accent-gold: #c9a86a;
+    --accent-cream: #f4ece1;
+    --accent-copper: #c87d55;
+    --text-muted: #969186;
+  }
+
+  html {
+    background-color: #0a0a09;
+    color: #f4ece1;
+    font-family: -apple-system, BlinkMacSystemFont, "Playfair Display", "Cinzel", "Cormorant Garamond", Georgia, serif;
+    scroll-behavior: auto; /* Handled smoothly by Lenis */
+  }
+
+  /* Lenis smooth scrolling recommendations */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+/* Custom luxury typography classes */
+.font-serif-luxury {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.font-sans-luxury {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Hide scrollbars for clean luxury feel while keeping scrolling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a09;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2824;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a86a;
+}
