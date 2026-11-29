@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
 export const metadata: Metadata = {
-  title: "AURA ÉTERNELLE | Haute Parfumerie",
-  description: "An olfactory journey sculpted in light and rare botanical essences. A premium luxury fragrance experience.",
+  title: "FIND — Cinematic Real Estate & Architecture",
+  description: "Find What Moves You. Expert agents. Real estate. A clear path to find what moves you.",
 };
 
 export default function RootLayout({
@@ -12,9 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full bg-[#0a0a08] text-[#f2efe9] antialiased selection:bg-[#c9a86a] selection:text-[#0a0a08]">
-        {children}
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#7bb5e3] font-sans">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );
