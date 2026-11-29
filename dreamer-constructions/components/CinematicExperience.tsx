@@ -17,11 +17,11 @@ export default function CinematicExperience() {
   const heroSubRef = useRef<HTMLParagraphElement>(null);
   const heroCtaRef = useRef<HTMLDivElement>(null);
 
-  // The moving unit (Building + attached bottom full-bleed clouds)
-  const movingUnitRef = useRef<HTMLDivElement>(null);
+  // Building with zero-gap clouds seamlessly attached directly at its base
+  const buildingUnitRef = useRef<HTMLDivElement>(null);
 
-  // Full-screen atmospheric cloud blanket
-  const fullCloudsRef = useRef<HTMLDivElement>(null);
+  // Full atmospheric cloud blanket
+  const atmosphericCloudsRef = useRef<HTMLDivElement>(null);
 
   // FIND Logo refs
   const logoSectionRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export default function CinematicExperience() {
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top top",
-              end: "+=4000",
+              end: "+=4400",
               pin: true,
               scrub: 1,
               anticipatePin: 1,
@@ -74,27 +74,27 @@ export default function CinematicExperience() {
           /* ==========================================================
              THE EXACT SEAMLESS CHOREOGRAPHY:
              
-             PHASE 1: (Scroll 0 -> 1.0)
-             - Hero text fades out smoothly as scroll starts.
-             - Building is peeking at bottom with full-bleed clouds resting under it.
-
-             PHASE 2: (Scroll 0 -> 2.6)
-             - Building scrolls all the way up through the viewport.
-             - The full-bleed cloud bank covers the cut bottom edge completely,
-               making the residence look like a penthouse floating above a sea of clouds.
-             - Building moves entirely out of the top of the viewport (yPercent: -135%).
-
-             PHASE 3: (Scroll 2.2 -> 3.4)
-             - As the building exits the top, the clouds rise up to fill the screen
-               as a full-screen cloud blanket across the entire viewport.
-
-             PHASE 4: (Scroll 3.0 -> 4.2)
-             - ONLY AFTER the building has completely cleared off the screen,
-               the monumental FIND Real Estate logo reveals cleanly in the center of the clouds!
+             1. Initial Screen:
+                - Hero text centered.
+                - Building top peeks at the bottom of the viewport.
+             
+             2. On Scroll:
+                - Hero text fades out smoothly.
+                - The building ascends continuously.
+                - The clouds are DIRECTLY attached to the bottom of the house (zero gap!),
+                  flowing naturally around the lower architecture and stretching edge-to-edge.
+                - The building continues all the way up and leaves the screen completely.
+             
+             3. Transition to Cloudscape:
+                - Full-screen soft clouds fill the middle of the viewport as the building exits.
+             
+             4. The FIND Real Estate Reveal:
+                - Strictly AFTER the building has fully scrolled out of the screen,
+                  the FIND logo reveals centered in the clouds!
              ========================================================== */
 
           masterTl
-            // 1. Fade out hero text
+            // Step 1: Fade out hero text
             .to(
               heroContentRef.current,
               {
@@ -106,36 +106,36 @@ export default function CinematicExperience() {
               0
             )
 
-            // 2. The entire unit (building + under-clouds) scrolls up until building is COMPLETELY OFF-SCREEN
+            // Step 2: The building (with zero-gap clouds attached) scrolls up and COMPLETELY leaves the top of the viewport
             .to(
-              movingUnitRef.current,
+              buildingUnitRef.current,
               {
-                yPercent: -130, // Entire building is fully off the top of the screen
+                yPercent: -140, // Completely off screen past the top
                 duration: 2.8,
                 ease: "power1.inOut",
               },
               0
             )
 
-            // 3. Full-screen atmospheric clouds expand across the viewport as the building exits
+            // Step 3: Full-screen cloud blanket fills the viewport as the building exits
             .fromTo(
-              fullCloudsRef.current,
-              { opacity: 0, scale: 0.95 },
+              atmosphericCloudsRef.current,
+              { opacity: 0, scale: 0.92 },
               {
                 opacity: 1,
                 scale: 1,
                 duration: 1.8,
                 ease: "power2.out",
               },
-              2.0
+              1.8
             )
 
-            // 4. ONLY AFTER the building is scrolled completely out of screen: reveal FIND Real Estate!
+            // Step 4: Strictly AFTER the building has completely left the screen: Reveal FIND!
             .fromTo(
               logoSectionRef.current,
               {
                 opacity: 0,
-                scale: 0.84,
+                scale: 0.82,
                 y: 60,
               },
               {
@@ -145,10 +145,10 @@ export default function CinematicExperience() {
                 duration: 1.6,
                 ease: "power2.out",
               },
-              2.8 // Strictly after the building has exited!
+              2.8
             )
 
-            // Building photo parallax shift inside FIND letters
+            // Parallax shift of building photo inside FIND letters
             .fromTo(
               findLogoTextRef.current,
               {
@@ -205,57 +205,38 @@ export default function CinematicExperience() {
       </div>
 
       {/* ========================================================
-          2. THE MOVING UNIT: BUILDING + FULL-BLEED UNDER-CLOUDS
-          - Building starts with its top section visible at bottom.
-          - Underneath the building is a FULL-BLEED (100vw+), wide, deep
-            cloud bank that completely covers the bottom cut edge
-            and stretches all the way across the screen!
-          - As the user scrolls, the building floats on top of this cloud sea
-            and travels up until it leaves the screen entirely.
+          2. BUILDING WITH ZERO-GAP STRETCHED CLOUDS DIRECTLY BELOW
+          - ZERO space between the house and the clouds!
+          - The clouds stretch wide across the entire composition.
+          - Initial position: Top penthouse peeks at the bottom of screen.
+          - On scroll: Moves continuously upwards until completely gone!
           ======================================================== */}
       <div
-        ref={movingUnitRef}
-        className="gpu-layer absolute top-[52vh] sm:top-[50vh] md:top-[48vh] left-0 right-0 w-full flex flex-col items-center pointer-events-none z-10"
+        ref={buildingUnitRef}
+        className="gpu-layer absolute top-[50vh] sm:top-[48vh] md:top-[46vh] left-0 right-0 w-full flex items-start justify-center pointer-events-none z-10"
       >
-        {/* The Building */}
-        <div className="relative w-[92vw] sm:w-[82vw] md:w-[74vw] lg:w-[68vw] max-w-[1260px] aspect-[1774/887] drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)]">
+        <div className="relative w-[100vw] sm:w-[94vw] md:w-[88vw] lg:w-[82vw] max-w-[1550px] aspect-[2600/1600] drop-shadow-[0_25px_45px_rgba(15,23,42,0.18)]">
           <Image
-            src="/images/Dreamer_building.png"
-            alt="FIND Luxury Building"
+            src="/images/building-with-clouds.webp"
+            alt="FIND Luxury Building in the Clouds"
             fill
             priority
-            sizes="(max-width: 768px) 95vw, 75vw"
+            sizes="100vw"
             className="object-contain object-top"
           />
-        </div>
-
-        {/* FULL-BLEED CLOUD SEA UNDERNEATH THE BUILDING
-            Stretches 100vw edge-to-edge, overlapping the bottom of the building */}
-        <div className="relative -mt-24 sm:-mt-36 md:-mt-44 w-screen left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
-          <div className="relative w-[130vw] min-w-full h-[65vh] sm:h-[75vh]">
-            <Image
-              src="/images/cloud-bottom.webp"
-              alt="Cloud Sea Under Building"
-              fill
-              sizes="100vw"
-              className="object-cover object-top mix-blend-screen opacity-95 scale-y-110"
-            />
-          </div>
         </div>
       </div>
 
       {/* ========================================================
-          3. FULL-SCREEN CLOUD BLANKET
-          Expands across the entire screen after the building exits,
-          creating the pure cloud atmosphere for FIND.
+          3. FULL-SCREEN ATMOSPHERIC CLOUD BLANKET
+          Fills the screen seamlessly as the building leaves
           ======================================================== */}
       <div
-        ref={fullCloudsRef}
+        ref={atmosphericCloudsRef}
         className="gpu-layer absolute inset-0 w-full h-full pointer-events-none z-20 opacity-0"
       >
-        {/* Layer 1: Ambient wide center cloud */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative w-[135vw] max-w-[1800px] h-full">
+          <div className="relative w-[130vw] max-w-[1700px] h-full">
             <Image
               src="/images/cloud-center.webp"
               alt="Atmospheric Clouds"
@@ -265,23 +246,22 @@ export default function CinematicExperience() {
             />
           </div>
         </div>
-        {/* Layer 2: Flanking soft side mist */}
-        <div className="absolute -left-[10%] bottom-0 w-[60vw] h-[70vh]">
+        <div className="absolute -left-[10%] bottom-0 w-[55vw] h-[65vh]">
           <Image
             src="/images/cloud-left.webp"
             alt="Left Cloud"
             fill
-            sizes="60vw"
-            className="object-contain object-left-bottom mix-blend-screen opacity-85"
+            sizes="55vw"
+            className="object-contain object-left-bottom mix-blend-screen opacity-80"
           />
         </div>
-        <div className="absolute -right-[10%] bottom-0 w-[60vw] h-[70vh]">
+        <div className="absolute -right-[10%] bottom-0 w-[55vw] h-[65vh]">
           <Image
             src="/images/cloud-right.webp"
             alt="Right Cloud"
             fill
-            sizes="60vw"
-            className="object-contain object-right-bottom mix-blend-screen opacity-85"
+            sizes="55vw"
+            className="object-contain object-right-bottom mix-blend-screen opacity-80"
           />
         </div>
       </div>
@@ -334,7 +314,7 @@ export default function CinematicExperience() {
       {/* ========================================================
           5. THE FIND LOGO REVEAL
           - strictly appears ONLY AFTER the building has fully scrolled out of view!
-          - Positioned in the center of the full-screen cloud atmosphere
+          - Centered in the middle of the clouds
           - Building image clipped inside FIND text
           - "Real Estate" directly underneath
           ======================================================== */}

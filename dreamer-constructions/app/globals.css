@@ -24,7 +24,7 @@ body {
 
 /* Custom utility for text clip with building image */
 .text-clip-building {
-  background-image: url("/images/Dreamer_building.png");
+  background-image: url("/images/building-with-clouds.png");
   background-size: cover;
   background-position: center 38%;
   background-repeat: no-repeat;

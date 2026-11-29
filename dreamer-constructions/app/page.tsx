@@ -1,5 +1,6 @@
 import CinematicExperience from "@/components/CinematicExperience";
 import Navbar from "@/components/Navbar";
+import ServicesShowcase from "@/components/ServicesShowcase";
 
 export default function Home() {
   return (
@@ -7,10 +8,13 @@ export default function Home() {
       {/* Top Navbar */}
       <Navbar />
 
-      {/* Main Full-Screen Cinematic Scroll-Driven Experience */}
+      {/* Main Full-Screen Cinematic Scroll-Driven Experience (Sections 01 - 04) */}
       <CinematicExperience />
 
-      {/* Optional Editorial Continuation / Footer Section */}
+      {/* SECTION 05: HOW FIND CAN HELP YOU (Vertical Scrolling Interactive Showcase) */}
+      <ServicesShowcase />
+
+      {/* Editorial Continuation / Footer Section */}
       <section
         id="explore"
         className="relative z-30 bg-white text-neutral-900 py-32 px-6 sm:px-12 lg:px-24"
