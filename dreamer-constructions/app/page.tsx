@@ -1,4 +1,5 @@
 import CinematicExperience from "@/components/CinematicExperience";
+import ConstructionTimeline from "@/components/ConstructionTimeline";
 import FeaturedProperties from "@/components/FeaturedProperties";
 import FinalCTA from "@/components/FinalCTA";
 import HouseToPlanTransformation from "@/components/HouseToPlanTransformation";
@@ -21,7 +22,10 @@ export default function Home() {
       {/* SECTION 06: FEATURED PROPERTIES (Horizontal Scroll-Driven Showcase) */}
       <FeaturedProperties />
 
-      {/* SECTION 07: WHY CHOOSE DREAMER (Dark Luxury Transition) */}
+      {/* SECTION 07: ARCHITECTURAL CONSTRUCTION ANIMATION */}
+      <ConstructionTimeline />
+
+      {/* SECTION 08: WHY CHOOSE DREAMER (Dark Luxury Transition) */}
       <WhyChooseDreamer />
 
       {/* SECTION 08: HOW IT WORKS (Sticky Storytelling) */}
