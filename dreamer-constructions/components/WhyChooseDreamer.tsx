@@ -141,19 +141,19 @@ export default function WhyDreamer({ stats = STATS }: { stats?: Stat[] }) {
     <section
       ref={rootRef}
       aria-labelledby="why-dreamer-heading"
-      className="relative w-full overflow-hidden bg-[#141414] px-[7vw] py-28 text-[#f5f1e8] md:py-40 lg:py-48"
+      className="relative w-full overflow-hidden bg-[#141414] px-5 min-[501px]:px-[7vw] py-20 min-[501px]:py-28 text-[#f5f1e8] md:py-40 lg:py-48"
     >
       <div className="mx-auto max-w-[1400px]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a45c]">
           Why Choose Dreamer
         </p>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <div className="mt-6 min-[501px]:mt-8 grid gap-7 min-[501px]:gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <h2
             id="why-dreamer-heading"
             data-heading
             aria-label={HEADING}
-            className={`${serif.className} text-5xl leading-[1.08] sm:text-6xl lg:col-span-7 xl:text-8xl`}
+            className={`${serif.className} text-[34px] min-[390px]:text-[42px] leading-[1.08] sm:text-6xl lg:col-span-7 xl:text-8xl`}
           >
             {HEADING.split(" ").map((word, i) => (
               <span key={i} aria-hidden>
@@ -168,21 +168,21 @@ export default function WhyDreamer({ stats = STATS }: { stats?: Stat[] }) {
 
           <p
             data-description
-            className="max-w-md text-base leading-8 text-[#f5f1e8]/65 md:text-lg md:leading-9 lg:col-span-5 lg:justify-self-end"
+            className="max-w-md text-sm min-[390px]:text-base leading-7 min-[501px]:leading-8 text-[#f5f1e8]/65 md:text-lg md:leading-9 lg:col-span-5 lg:justify-self-end"
           >
             {DESCRIPTION}
           </p>
         </div>
 
-        <dl className="mt-24 grid gap-x-10 gap-y-14 sm:grid-cols-2 md:mt-32 lg:grid-cols-4">
+        <dl className="mt-16 min-[501px]:mt-24 grid grid-cols-2 gap-x-6 gap-y-10 min-[501px]:gap-x-10 min-[501px]:gap-y-14 md:mt-32 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} data-stat>
               <div data-line className="h-px w-full bg-[#c9a45c]/50" />
-              <div data-content className="flex flex-col-reverse pt-8">
-                <dt className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-[#f5f1e8]/60">
+              <div data-content className="flex flex-col-reverse pt-5 min-[501px]:pt-8">
+                <dt className="mt-3 min-[501px]:mt-4 text-[10px] min-[390px]:text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#f5f1e8]/60">
                   {s.label}
                 </dt>
-                <dd className={`${serif.className} text-6xl tabular-nums text-[#c9a45c] xl:text-7xl`}>
+                <dd className={`${serif.className} text-4xl min-[390px]:text-5xl sm:text-6xl tabular-nums text-[#c9a45c] xl:text-7xl`}>
                   {s.value === null ? (
                     <span aria-label="Figure to be added">—</span>
                   ) : (

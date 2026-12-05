@@ -128,7 +128,7 @@ export default function FinalCTA() {
     <section
       id="cta"
       ref={sectionRef}
-      className="relative z-30 w-full min-h-[100svh] bg-[#ebeae7] text-white overflow-hidden flex items-center justify-center py-28 px-6 sm:px-12"
+      className="relative z-30 w-full min-h-[100svh] bg-[#ebeae7] text-white overflow-hidden flex items-center justify-center py-24 px-5 sm:py-28 sm:px-12"
     >
       {/* Expanding Architectural Photograph Frame */}
       <div
@@ -163,7 +163,7 @@ export default function FinalCTA() {
           Private Advisory
         </span>
 
-        <h2 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] text-white">
+        <h2 className="text-[32px] min-[390px]:text-[38px] sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] text-white">
           <span className="block overflow-hidden pb-1">
             <span data-cta-line className="block will-change-transform">
               Your Dream Home Is
@@ -178,7 +178,7 @@ export default function FinalCTA() {
 
         <p
           data-cta-stagger
-          className="mt-6 text-base sm:text-xl font-light text-neutral-200/90 max-w-xl leading-relaxed"
+          className="mt-5 sm:mt-6 text-sm min-[390px]:text-base sm:text-xl font-light text-neutral-200/90 max-w-xl leading-relaxed"
         >
           Let&apos;s find a place that feels like yours.
         </p>

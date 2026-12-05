@@ -35,13 +35,11 @@ const STEPS = [
   },
 ];
 
-const DESKTOP = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
-const MOBILE = "(max-width: 1023px) and (prefers-reduced-motion: no-preference)";
-
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /* Everything stacked in the same grid cell; steps 2 & 3 start hidden before hydration */
-const STACKED = "[grid-area:1/1] [&:not(:first-child)]:opacity-0 [&:not(:first-child)]:pointer-events-none";
+const STACKED =
+  "[grid-area:1/1] [&:not(:first-child)]:opacity-0 [&:not(:first-child)]:pointer-events-none";
 
 export default function HowItWorks() {
   const rootRef = useRef<HTMLElement>(null);
@@ -51,138 +49,138 @@ export default function HowItWorks() {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add(DESKTOP, () => {
-        const root = rootRef.current;
-        const pinWrap = pinWrapRef.current;
-        if (!root || !pinWrap) return;
+      // Identical GSAP-pinned storytelling animation across mobile (<= 500px+) and desktop
+      mm.add(
+        {
+          isDesktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        },
+        (context) => {
+          const { isMobile } = context.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
+          };
 
-        const q = gsap.utils.selector(pinWrap);
-        const numbers = q("[data-number]");
-        const texts = q("[data-text]");
-        const images = q("[data-image]");
-        const items = q("[data-item]");
-        const bar = q("[data-bar]");
-        const stage = q("[data-stage]");
-        let active = 0;
+          const root = rootRef.current;
+          const pinWrap = pinWrapRef.current;
+          if (!root || !pinWrap) return;
 
-        const itemOpacity = (i: number) => (i === active ? 1 : i < active ? 0.35 : 0.55);
+          const q = gsap.utils.selector(pinWrap);
+          const numbers = q("[data-number]");
+          const texts = q("[data-text]");
+          const images = q("[data-image]");
+          const items = q("[data-item]");
+          const bar = q("[data-bar]");
+          const stage = q("[data-stage]");
+          let active = 0;
 
-        gsap.set([...numbers.slice(1), ...texts.slice(1), ...images.slice(1)], {
-          autoAlpha: 0,
-        });
-        gsap.set([numbers[0], texts[0], images[0]], { autoAlpha: 1 });
-        gsap.set(bar, { scaleX: 0, transformOrigin: "left center" });
-        items.forEach((el: Element, i: number) =>
-          gsap.set(el, { opacity: itemOpacity(i) })
-        );
+          const itemOpacity = (i: number) =>
+            i === active ? 1 : i < active ? 0.35 : 0.55;
 
-        const show = (next: number) => {
-          if (next === active) return;
-          const direction = next > active ? 1 : -1;
-          active = next;
+          gsap.set([...numbers.slice(1), ...texts.slice(1), ...images.slice(1)], {
+            autoAlpha: 0,
+          });
+          gsap.set([numbers[0], texts[0], images[0]], { autoAlpha: 1 });
+          gsap.set(bar, { scaleX: 0, transformOrigin: "left center" });
+          items.forEach((el: Element, i: number) =>
+            gsap.set(el, { opacity: itemOpacity(i) })
+          );
 
-          STEPS.forEach((_, i) => {
-            const on = i === next;
+          const show = (next: number) => {
+            if (next === active) return;
+            const direction = next > active ? 1 : -1;
+            active = next;
 
-            gsap.to(images[i], {
-              autoAlpha: on ? 1 : 0,
-              duration: 0.75,
-              ease: "power2.inOut",
-              overwrite: "auto",
-            });
+            STEPS.forEach((_, i) => {
+              const on = i === next;
 
-            if (on) {
-              gsap.fromTo(
-                images[i],
-                { scale: 1.08 },
-                { scale: 1, duration: 1.2, ease: "power3.out", overwrite: "auto" }
-              );
-              gsap.fromTo(
-                numbers[i],
-                { yPercent: 100 * direction, autoAlpha: 0 },
-                {
-                  yPercent: 0,
-                  autoAlpha: 1,
-                  duration: 0.65,
-                  ease: "power3.out",
+              gsap.to(images[i], {
+                autoAlpha: on ? 1 : 0,
+                duration: 0.75,
+                ease: "power2.inOut",
+                overwrite: "auto",
+              });
+
+              if (on) {
+                gsap.fromTo(
+                  images[i],
+                  { scale: 1.08 },
+                  { scale: 1, duration: 1.2, ease: "power3.out", overwrite: "auto" }
+                );
+                gsap.fromTo(
+                  numbers[i],
+                  { yPercent: 100 * direction, autoAlpha: 0 },
+                  {
+                    yPercent: 0,
+                    autoAlpha: 1,
+                    duration: 0.65,
+                    ease: "power3.out",
+                    overwrite: true,
+                  }
+                );
+                gsap.fromTo(
+                  texts[i],
+                  { y: 22 * direction, autoAlpha: 0 },
+                  {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 0.65,
+                    delay: 0.1,
+                    ease: "power3.out",
+                    overwrite: true,
+                  }
+                );
+              } else {
+                gsap.to([numbers[i], texts[i]], {
+                  autoAlpha: 0,
+                  duration: 0.2,
                   overwrite: true,
-                }
-              );
-              gsap.fromTo(
-                texts[i],
-                { y: 22 * direction, autoAlpha: 0 },
-                {
-                  y: 0,
-                  autoAlpha: 1,
-                  duration: 0.65,
-                  delay: 0.1,
-                  ease: "power3.out",
-                  overwrite: true,
-                }
-              );
-            } else {
-              gsap.to([numbers[i], texts[i]], {
-                autoAlpha: 0,
-                duration: 0.2,
+                });
+              }
+
+              gsap.to(items[i], {
+                opacity: itemOpacity(i),
+                duration: 0.35,
                 overwrite: true,
               });
-            }
-
-            gsap.to(items[i], {
-              opacity: itemOpacity(i),
-              duration: 0.35,
-              overwrite: true,
             });
+          };
+
+          const update = (self: ScrollTrigger) => {
+            gsap.set(bar, { scaleX: self.progress });
+            const next = Math.min(
+              STEPS.length - 1,
+              Math.floor(self.progress * STEPS.length)
+            );
+            show(next);
+          };
+
+          ScrollTrigger.create({
+            trigger: pinWrap,
+            start: "top top",
+            end: isMobile ? "+=1800" : "+=2400",
+            pin: true,
+            scrub: 0.5,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: update,
+            onRefresh: update,
           });
-        };
 
-        const update = (self: ScrollTrigger) => {
-          gsap.set(bar, { scaleX: self.progress });
-          const next = Math.min(
-            STEPS.length - 1,
-            Math.floor(self.progress * STEPS.length)
-          );
-          show(next);
-        };
-
-        // GSAP ScrollTrigger pinning keeps the 100vh stage locked cleanly on screen
-        ScrollTrigger.create({
-          trigger: pinWrap,
-          start: "top top",
-          end: "+=2400",
-          pin: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: update,
-          onRefresh: update,
-        });
-
-        // Subtle exit soften as the user scrolls past HowItWorks into FinalCTA
-        gsap.to(stage, {
-          y: -40,
-          opacity: 0.35,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "bottom 95%",
-            end: "bottom 30%",
-            scrub: true,
-          },
-        });
-      });
-
-      mm.add(MOBILE, () => {
-        gsap.utils.selector(rootRef)("[data-card]").forEach((card: Element) => {
-          gsap.from(card, {
-            y: 32,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 85%", once: true },
+          // Subtle exit soften as the user scrolls past HowItWorks into FinalCTA
+          gsap.to(stage, {
+            y: -40,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              start: "bottom 95%",
+              end: "bottom 30%",
+              scrub: true,
+            },
           });
-        });
-      });
+        }
+      );
     },
     { scope: rootRef }
   );
@@ -193,68 +191,23 @@ export default function HowItWorks() {
       aria-label="How it works"
       className="relative z-30 w-full bg-[#ebeae7] text-neutral-900"
     >
-      {/* DESKTOP: GSAP-pinned storytelling stage */}
-      <div className="relative hidden lg:motion-safe:block">
+      {/* PINNED STORYTELLING STAGE (Mobile <= 500px + Tablet + Desktop) */}
+      <div className="relative motion-reduce:hidden">
         <div ref={pinWrapRef} className="relative h-screen w-full overflow-hidden">
           <div
             data-stage
-            className="grid h-full grid-cols-12 gap-12 px-[5vw] pb-10 pt-24"
+            className="grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-3.5 px-5 pb-5 pt-16 sm:gap-5 sm:px-[5vw] sm:pb-8 sm:pt-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-x-12 lg:gap-y-6 lg:pb-10 lg:pt-24"
           >
-            <div className="col-span-5 flex min-h-0 flex-col justify-between gap-6">
-              <h2 className={`${serif.className} text-5xl leading-[1.05] xl:text-7xl`}>
-                How It
-                <br />
-                Works
-              </h2>
+            {/* 1. SECTION HEADING */}
+            <h2
+              className={`${serif.className} text-[30px] leading-[1.06] min-[390px]:text-4xl lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:text-5xl xl:text-7xl`}
+            >
+              How It <br className="hidden lg:inline" />
+              Works
+            </h2>
 
-              <div>
-                <div
-                  className={`${serif.className} grid overflow-hidden text-7xl leading-none text-neutral-400 xl:text-8xl`}
-                >
-                  {STEPS.map((s, i) => (
-                    <span key={s.title} data-number className={STACKED}>
-                      {pad(i + 1)}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-5 grid">
-                  {STEPS.map((s) => (
-                    <div key={s.title} data-text className={STACKED}>
-                      <h3 className={`${serif.className} text-3xl xl:text-4xl`}>
-                        {s.title}
-                      </h3>
-                      <p className="mt-3 max-w-md text-base leading-7 text-neutral-600">
-                        {s.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <div className="h-px w-full bg-neutral-900/15">
-                  <div
-                    data-bar
-                    className="h-px w-full bg-neutral-900"
-                    style={{ transform: "scaleX(0)" }}
-                  />
-                </div>
-                <ol className="mt-4 grid grid-cols-3 gap-4">
-                  {STEPS.map((s, i) => (
-                    <li
-                      key={s.title}
-                      data-item
-                      className="text-xs font-semibold uppercase tracking-[0.2em]"
-                    >
-                      <span className="mr-3 text-neutral-500">{pad(i + 1)}</span>
-                      {s.title}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-
-            <div className="relative col-span-7 grid min-h-0 grid-rows-1 overflow-hidden rounded-2xl bg-stone-300">
+            {/* 2. STEP IMAGE (Middle on <= 500px mobile, Full-height Right Column on desktop) */}
+            <div className="relative grid min-h-0 w-full grid-rows-1 overflow-hidden rounded-xl bg-stone-300 lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1 lg:rounded-2xl">
               {STEPS.map((s, idx) => (
                 <div
                   key={s.title}
@@ -266,24 +219,77 @@ export default function HowItWorks() {
                     alt={s.alt}
                     fill
                     priority={idx === 0}
-                    sizes="60vw"
+                    sizes="(max-width: 1023px) 95vw, 60vw"
                     className="object-cover"
                   />
                 </div>
               ))}
             </div>
+
+            {/* 3. ACTIVE STEP NUMBER + TITLE + DESCRIPTION */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-center">
+              <div className="flex items-baseline gap-4 lg:block">
+                <div
+                  className={`${serif.className} grid shrink-0 overflow-hidden text-4xl leading-none text-neutral-400 min-[390px]:text-5xl lg:text-7xl xl:text-8xl`}
+                >
+                  {STEPS.map((s, i) => (
+                    <span key={s.title} data-number className={STACKED}>
+                      {pad(i + 1)}
+                    </span>
+                  ))}
+                </div>
+                <div className="grid min-w-0 flex-1 lg:mt-5">
+                  {STEPS.map((s) => (
+                    <div key={s.title} data-text className={STACKED}>
+                      <h3
+                        className={`${serif.className} text-2xl min-[390px]:text-[26px] lg:text-3xl xl:text-4xl`}
+                      >
+                        {s.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-neutral-600 min-[390px]:text-sm lg:mt-3 lg:text-base lg:leading-7">
+                        {s.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 4. PROGRESS BAR & STEP TRACKER */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:self-end">
+              <div className="h-px w-full bg-neutral-900/15">
+                <div
+                  data-bar
+                  className="h-px w-full bg-neutral-900"
+                  style={{ transform: "scaleX(0)" }}
+                />
+              </div>
+              <ol className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-4">
+                {STEPS.map((s, i) => (
+                  <li
+                    key={s.title}
+                    data-item
+                    className="text-[10px] font-semibold uppercase tracking-[0.14em] min-[390px]:tracking-[0.18em] sm:text-xs sm:tracking-[0.2em]"
+                  >
+                    <span className="mr-1.5 text-neutral-500 sm:mr-3">
+                      {pad(i + 1)}
+                    </span>
+                    {s.title}
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* MOBILE, TABLET AND REDUCED MOTION: natural scrolling */}
-      <div className="px-6 py-24 sm:px-[7vw] lg:motion-safe:hidden">
+      {/* REDUCED MOTION FALLBACK: unpinned vertical list */}
+      <div className="hidden px-6 py-24 sm:px-[7vw] motion-reduce:block">
         <h2 className={`${serif.className} text-5xl sm:text-6xl`}>How It Works</h2>
         <ol className="mt-14 space-y-16">
           {STEPS.map((s, i) => (
             <li
               key={s.title}
-              data-card
               className="border-t border-neutral-900/15 pt-8"
             >
               <div className="flex items-baseline gap-5">

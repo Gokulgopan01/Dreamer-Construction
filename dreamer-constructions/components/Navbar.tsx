@@ -38,7 +38,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-300 ease-out ${isVisible
+      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 md:px-12 md:py-5 transition-all duration-300 ease-out ${isVisible
         ? "translate-y-0 opacity-100"
         : "-translate-y-full opacity-0 pointer-events-none"
         } ${isScrolled && isVisible

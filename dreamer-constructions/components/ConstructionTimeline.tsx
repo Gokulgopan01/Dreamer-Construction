@@ -91,21 +91,31 @@ export default function ConstructionTimeline() {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const q = gsap.utils.selector(sectionRef);
-        const floors = floorRefs.current.filter(Boolean);
+      mm.add(
+        {
+          isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        },
+        (context) => {
+          const { isMobile } = context.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
+          };
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: pinEl,
-            start: "top top",
-            end: "+=6000",
-            pin: true,
-            scrub: true, // progress is locked to the scroll position, with no catch-up
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
+          const q = gsap.utils.selector(sectionRef);
+          const floors = floorRefs.current.filter(Boolean);
+
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: pinEl,
+              start: "top top",
+              end: isMobile ? "+=3600" : "+=6000",
+              pin: true,
+              scrub: true, // progress is locked to the scroll position, with no catch-up
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
           onUpdate: () => {
             gsap.set(progressBarRef.current, { scaleX: tl.progress() });
             const idx = STAGE_STARTS.filter((start) => tl.time() >= start).length;
@@ -430,20 +440,20 @@ export default function ConstructionTimeline() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/75 to-transparent z-40" />
 
         {/* TOP-LEFT EDITORIAL HUD */}
-        <div className="absolute top-24 left-6 sm:left-12 z-50 max-w-md pointer-events-none">
-          <span className="text-[11px] font-mono uppercase tracking-[0.26em] text-amber-200/90">
+        <div className="absolute top-16 min-[501px]:top-24 left-5 right-5 sm:right-auto sm:left-12 z-50 max-w-md pointer-events-none">
+          <span className="text-[10px] min-[501px]:text-[11px] font-mono uppercase tracking-[0.24em] text-amber-200/90">
             Construction Sequence · {currentStage.number} / {String(CONSTRUCTION_STAGES.length).padStart(2, "0")}
           </span>
-          <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-white">
+          <h2 className="mt-1.5 min-[501px]:mt-2 text-xl min-[390px]:text-2xl sm:text-4xl font-semibold tracking-tight text-white">
             {currentStage.title}
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-neutral-200/85 font-light leading-relaxed">
+          <p className="mt-1 min-[501px]:mt-1.5 text-xs sm:text-sm text-neutral-200/85 font-light leading-relaxed">
             {currentStage.subtitle}
           </p>
         </div>
 
         {/* BOTTOM TIMELINE MILESTONES & SCRUB BAR */}
-        <div className="absolute bottom-6 sm:bottom-8 inset-x-6 sm:inset-x-12 z-50 pointer-events-none">
+        <div className="absolute bottom-5 sm:bottom-8 inset-x-5 sm:inset-x-12 z-50 pointer-events-none">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-7 gap-2 mb-3 text-[10px] uppercase tracking-[0.18em]">
               {CONSTRUCTION_STAGES.map((stage, idx) => {
