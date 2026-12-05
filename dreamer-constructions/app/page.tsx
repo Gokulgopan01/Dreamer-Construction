@@ -1,6 +1,10 @@
 import CinematicExperience from "@/components/CinematicExperience";
+import FeaturedProperties from "@/components/FeaturedProperties";
+import FinalCTA from "@/components/FinalCTA";
+import HouseToPlanTransformation from "@/components/HouseToPlanTransformation";
+import HowItWorks from "@/components/HowItWorks";
 import Navbar from "@/components/Navbar";
-import ServicesShowcase from "@/components/ServicesShowcase";
+import WhyChooseDreamer from "@/components/WhyChooseDreamer";
 
 export default function Home() {
   return (
@@ -11,79 +15,95 @@ export default function Home() {
       {/* Main Full-Screen Cinematic Scroll-Driven Experience (Sections 01 - 04) */}
       <CinematicExperience />
 
-      {/* SECTION 05: HOW FIND CAN HELP YOU (Vertical Scrolling Interactive Showcase) */}
-      <ServicesShowcase />
+      {/* SECTION 05: HOUSE TO FLOOR PLAN TRANSFORMATION */}
+      <HouseToPlanTransformation />
 
-      {/* Editorial Continuation / Footer Section */}
-      <section
-        id="explore"
-        className="relative z-30 bg-white text-neutral-900 py-32 px-6 sm:px-12 lg:px-24"
+      {/* SECTION 06: FEATURED PROPERTIES (Horizontal Scroll-Driven Showcase) */}
+      <FeaturedProperties />
+
+      {/* SECTION 07: WHY CHOOSE DREAMER (Dark Luxury Transition) */}
+      <WhyChooseDreamer />
+
+      {/* SECTION 08: HOW IT WORKS (Sticky Storytelling) */}
+      <HowItWorks />
+
+      {/* SECTION 09: CINEMATIC FINAL CALL TO ACTION */}
+      <FinalCTA />
+
+      {/* Dark Architectural Footer (Seamless continuation from FinalCTA #080808) */}
+      <footer
+        id="contact"
+        className="relative z-30 bg-[#080808] text-neutral-200 pt-20 pb-14 px-6 sm:px-12 lg:px-20 border-t border-white/10"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-200 pb-12 gap-8">
-            <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-neutral-500">
-                Architectural Living
+        <div
+          id="explore"
+          className="max-w-7xl mx-auto flex flex-col gap-16"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+            <div className="md:col-span-6 space-y-4">
+              <span className="text-xl font-black tracking-tight uppercase text-white">
+                DREAMER
               </span>
-              <h3 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-neutral-900">
-                Crafted for visionary living.
-              </h3>
+              <p className="max-w-md text-sm text-neutral-400 font-light leading-relaxed">
+                Architectural residences and private real estate advisory shaped by light,
+                proportion, and enduring craft.
+              </p>
             </div>
-            <p className="max-w-md text-neutral-600 text-sm sm:text-base leading-relaxed">
-              Every curve, horizon, and elevation is curated to evoke harmony between
-              timeless architecture and the natural atmospheric sky.
-            </p>
+
+            <div className="md:col-span-3 space-y-3 text-sm">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500 font-medium">
+                Navigation
+              </p>
+              <ul className="space-y-2 text-neutral-300 font-light">
+                <li>
+                  <a href="#properties" className="hover:text-white transition-colors">
+                    Featured Properties
+                  </a>
+                </li>
+                <li>
+                  <a href="#about" className="hover:text-white transition-colors">
+                    Why Dreamer
+                  </a>
+                </li>
+                <li>
+                  <a href="#cta" className="hover:text-white transition-colors">
+                    Private Advisory
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3 space-y-3 text-sm">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500 font-medium">
+                Inquiries
+              </p>
+              <ul className="space-y-2 text-neutral-300 font-light">
+                <li>
+                  <a
+                    href="mailto:advisory@dreamerrealestate.com"
+                    className="hover:text-white transition-colors"
+                  >
+                    advisory@dreamerrealestate.com
+                  </a>
+                </li>
+                <li className="text-neutral-400">Private Consultations by Appointment</li>
+              </ul>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            <div className="p-8 rounded-2xl bg-neutral-50 border border-neutral-100 hover:shadow-md transition-shadow">
-              <span className="text-2xl font-bold text-neutral-900">01</span>
-              <h4 className="mt-4 text-xl font-semibold text-neutral-900">
-                Iconic Horizons
-              </h4>
-              <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                Elevated penthouse designs floating above the morning clouds with
-                panoramic skyline vistas.
-              </p>
-            </div>
-            <div className="p-8 rounded-2xl bg-neutral-50 border border-neutral-100 hover:shadow-md transition-shadow">
-              <span className="text-2xl font-bold text-neutral-900">02</span>
-              <h4 className="mt-4 text-xl font-semibold text-neutral-900">
-                Tailored Curation
-              </h4>
-              <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                Seamless guidance from elite property advisers who understand high-end
-                architectural aesthetics.
-              </p>
-            </div>
-            <div className="p-8 rounded-2xl bg-neutral-50 border border-neutral-100 hover:shadow-md transition-shadow">
-              <span className="text-2xl font-bold text-neutral-900">03</span>
-              <h4 className="mt-4 text-xl font-semibold text-neutral-900">
-                Enduring Legacy
-              </h4>
-              <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                Structures built to withstand generations with world-class materials and
-                sustainable craftsmanship.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-24 pt-12 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-neutral-500">
-            <p>© 2026 FIND Real Estate. All rights reserved.</p>
+          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-neutral-500">
+            <p>© 2026 Dreamer Real Estate. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-black transition-colors">
+              <a href="#" className="hover:text-neutral-300 transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="hover:text-black transition-colors">
+              <a href="#" className="hover:text-neutral-300 transition-colors">
                 Terms of Service
-              </a>
-              <a href="#" className="hover:text-black transition-colors">
-                Contact
               </a>
             </div>
           </div>
         </div>
-      </section>
+      </footer>
     </main>
   );
 }

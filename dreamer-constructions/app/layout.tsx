@@ -3,7 +3,7 @@ import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 
 export const metadata: Metadata = {
-  title: "FIND — Cinematic Real Estate & Architecture",
+  title: "Dreamer Constructions — Cinematic Real Estate & Architecture",
   description: "Find What Moves You. Expert agents. Real estate. A clear path to find what moves you.",
 };
 

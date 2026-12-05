@@ -322,7 +322,7 @@ export default function ServicesShowcase() {
             SERVICES
           </span>
           <h2 className="mt-1.5 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
-            How FIND Can Help You
+            How DREAMER Can Help You
           </h2>
         </div>
         <p className="hidden md:block max-w-xs text-xs text-neutral-400 font-light leading-relaxed">
@@ -351,9 +351,8 @@ export default function ServicesShowcase() {
                 ref={(el) => {
                   imageRefs.current[index] = el;
                 }}
-                className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500 ease-out ${
-                  isInitiallyActive ? "opacity-100" : "opacity-0"
-                }`}
+                className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500 ease-out ${isInitiallyActive ? "opacity-100" : "opacity-0"
+                  }`}
               >
                 <Image
                   src={item.image}
@@ -375,9 +374,8 @@ export default function ServicesShowcase() {
                     ref={(el) => {
                       descRefs.current[index] = el;
                     }}
-                    className={`text-xs sm:text-sm text-neutral-200/90 font-light leading-relaxed tracking-wide transition-all duration-500 ${
-                      isInitiallyActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-                    }`}
+                    className={`text-xs sm:text-sm text-neutral-200/90 font-light leading-relaxed tracking-wide transition-all duration-500 ${isInitiallyActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
+                      }`}
                   >
                     {item.description}
                   </p>
@@ -389,9 +387,8 @@ export default function ServicesShowcase() {
                     ref={(el) => {
                       titleRefs.current[index] = el;
                     }}
-                    className={`text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black tracking-tight uppercase select-none transition-colors duration-500 ${
-                      isInitiallyActive ? "text-white" : "text-neutral-600"
-                    }`}
+                    className={`text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black tracking-tight uppercase select-none transition-colors duration-500 ${isInitiallyActive ? "text-white" : "text-neutral-600"
+                      }`}
                   >
                     {item.title}
                   </h3>
@@ -407,9 +404,8 @@ export default function ServicesShowcase() {
                     ref={(el) => {
                       arrowRefs.current[index] = el;
                     }}
-                    className={`flex items-center gap-3 transition-opacity duration-500 ${
-                      isInitiallyActive ? "opacity-100" : "opacity-30"
-                    }`}
+                    className={`flex items-center gap-3 transition-opacity duration-500 ${isInitiallyActive ? "opacity-100" : "opacity-30"
+                      }`}
                   >
                     <span className="hidden lg:inline text-xs font-medium uppercase tracking-widest text-neutral-300">
                       {item.label}

@@ -1,17 +1,58 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 export default function Navbar() {
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      setIsScrolled(currentY > 40);
+
+      if (currentY <= 40) {
+        setIsVisible(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (delta > 6) {
+        setIsVisible(false);
+        lastScrollY.current = currentY;
+      } else if (delta < -6) {
+        setIsVisible(true);
+        lastScrollY.current = currentY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-300">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-300 ease-out ${isVisible
+        ? "translate-y-0 opacity-100"
+        : "-translate-y-full opacity-0 pointer-events-none"
+        } ${isScrolled && isVisible
+          ? "bg-white/80 backdrop-blur-md shadow-xs"
+          : "bg-transparent"
+        }`}
+    >
       {/* Brand Logo */}
       <div className="flex items-center gap-2">
         <Link
           href="/"
           className="text-xl md:text-2xl font-black tracking-tight text-neutral-900 select-none uppercase font-sans hover:opacity-80 transition-opacity"
         >
-          FIND
+          DREAMER
         </Link>
       </div>
 
