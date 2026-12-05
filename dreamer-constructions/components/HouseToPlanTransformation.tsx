@@ -145,41 +145,51 @@ export default function HouseToPlanTransformation() {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        /* Clip rectangle matching the chosen room on screen. Uses layout offsets,
-           and is recalculated on every refresh or resize. */
-        const roomClip = () => {
-          const frame = planFrameRef.current!;
-          const { left, top, width, height } = INTERIOR_ROOM.box;
-          const pct = (v: string) => parseFloat(v) / 100;
-          const x = frame.offsetLeft + frame.offsetWidth * pct(left);
-          const y = frame.offsetTop + frame.offsetHeight * pct(top);
-          const w = frame.offsetWidth * pct(width);
-          const h = frame.offsetHeight * pct(height);
-          return `inset(${y}px ${pinEl.clientWidth - x - w}px ${pinEl.clientHeight - y - h}px ${x}px)`;
-        };
+      mm.add(
+        {
+          isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        },
+        (context) => {
+          const { isMobile } = context.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
+          };
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: pinEl,
-            start: "top top",
-            end: "+=5200",
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-          onUpdate: () => {
-            gsap.set(progressBarRef.current, { scaleX: tl.progress() });
-            const t = tl.time();
-            const stage = t < 1.2 ? 0 : t < 3 ? 1 : t < 3.6 ? 2 : t < 7.4 ? 3 : 4;
-            if (stage !== activeStageRef.current) {
-              activeStageRef.current = stage;
-              setActiveStage(stage);
-            }
-          },
-        });
+          /* Clip rectangle matching the chosen room on screen. Uses layout offsets,
+             and is recalculated on every refresh or resize. */
+          const roomClip = () => {
+            const frame = planFrameRef.current!;
+            const { left, top, width, height } = INTERIOR_ROOM.box;
+            const pct = (v: string) => parseFloat(v) / 100;
+            const x = frame.offsetLeft + frame.offsetWidth * pct(left);
+            const y = frame.offsetTop + frame.offsetHeight * pct(top);
+            const w = frame.offsetWidth * pct(width);
+            const h = frame.offsetHeight * pct(height);
+            return `inset(${y}px ${pinEl.clientWidth - x - w}px ${pinEl.clientHeight - y - h}px ${x}px)`;
+          };
+
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: pinEl,
+              start: "top top",
+              end: isMobile ? "+=3200" : "+=5200",
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+            onUpdate: () => {
+              gsap.set(progressBarRef.current, { scaleX: tl.progress() });
+              const t = tl.time();
+              const stage = t < 1.2 ? 0 : t < 3 ? 1 : t < 3.6 ? 2 : t < 7.4 ? 3 : 4;
+              if (stage !== activeStageRef.current) {
+                activeStageRef.current = stage;
+                setActiveStage(stage);
+              }
+            },
+          });
 
         // 1. Push into the house
         tl.to(exteriorCaptionRef.current, { y: -24, autoAlpha: 0, duration: 0.7 }, 0.1)
@@ -308,15 +318,15 @@ export default function HouseToPlanTransformation() {
         {/* Initial Exterior Intro Overlay */}
         <div
           ref={exteriorCaptionRef}
-          className="absolute inset-x-0 bottom-20 sm:bottom-24 px-6 sm:px-12 z-20 pointer-events-none max-w-4xl mx-auto text-center"
+          className="absolute inset-x-0 bottom-24 px-5 sm:px-12 z-20 pointer-events-none max-w-4xl mx-auto text-center"
         >
-          <span className="text-[11px] uppercase tracking-[0.28em] text-neutral-300 font-medium">
+          <span className="text-[10px] min-[501px]:text-[11px] uppercase tracking-[0.26em] text-neutral-300 font-medium">
             Architectural Anatomy
           </span>
-          <h2 className="mt-2.5 text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white">
+          <h2 className="mt-2 text-[28px] min-[390px]:text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.1] text-white">
             From Exterior Form to Spatial Blueprint
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-neutral-200/85 font-light max-w-lg mx-auto">
+          <p className="mt-2.5 text-xs min-[390px]:text-sm sm:text-base text-neutral-200/85 font-light max-w-lg mx-auto">
             Scroll to peel back glass and stone into the architectural plan beneath.
           </p>
         </div>
@@ -351,13 +361,13 @@ export default function HouseToPlanTransformation() {
                     ref={(el) => {
                       roomCardRefs.current[idx] = el;
                     }}
-                    className="absolute inset-x-4 top-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 px-5 py-3.5 bg-neutral-50 border border-neutral-200 text-neutral-900 invisible opacity-0"
+                    className="absolute inset-x-3 sm:inset-x-4 top-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6 px-4 py-3 sm:px-5 sm:py-3.5 bg-neutral-50 border border-neutral-200 text-neutral-900 invisible opacity-0"
                   >
                     <div className="shrink-0">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-neutral-500">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-500">
                         Zone {room.number} / 04 · {room.area}
                       </span>
-                      <h3 className="text-lg sm:text-xl font-semibold tracking-tight">{room.name}</h3>
+                      <h3 className="text-base sm:text-xl font-semibold tracking-tight">{room.name}</h3>
                     </div>
                     <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed max-w-sm">
                       {room.description}
@@ -424,15 +434,15 @@ export default function HouseToPlanTransformation() {
 
           <div
             ref={interiorCaptionRef}
-            className="absolute inset-x-0 bottom-20 sm:bottom-24 px-6 sm:px-12 max-w-4xl mx-auto text-center"
+            className="absolute inset-x-0 bottom-24 px-5 sm:px-12 max-w-4xl mx-auto text-center"
           >
-            <span className="block text-[11px] uppercase tracking-[0.28em] text-neutral-300 font-medium">
+            <span className="block text-[10px] min-[501px]:text-[11px] uppercase tracking-[0.26em] text-neutral-300 font-medium">
               Room {INTERIOR_ROOM.number} · {INTERIOR_ROOM.area}
             </span>
-            <h3 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h3 className="mt-2 text-[28px] min-[390px]:text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-white">
               {INTERIOR_ROOM.name}
             </h3>
-            <p className="mt-3 text-sm sm:text-base text-neutral-200/90 font-light max-w-xl mx-auto">
+            <p className="mt-2.5 text-xs min-[390px]:text-sm sm:text-base text-neutral-200/90 font-light max-w-xl mx-auto">
               {INTERIOR_ROOM.description}
             </p>
           </div>
@@ -441,17 +451,37 @@ export default function HouseToPlanTransformation() {
         {/* ============================================================
             PERSISTENT BOTTOM PROGRESS BAR & STAGE INDICATOR
             ============================================================ */}
-        <div className="absolute bottom-0 left-0 right-0 z-50 px-6 sm:px-12 py-4 pointer-events-none">
+        <div className="absolute bottom-0 left-0 right-0 z-50 px-5 sm:px-12 py-4 pointer-events-none">
           <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between gap-2 mb-2.5 text-[10px] uppercase tracking-[0.2em] font-medium">
+            <div className="flex sm:hidden items-center justify-between gap-2 mb-2 text-[10px] uppercase tracking-[0.18em] font-semibold">
+              <span
+                className={
+                  activeStage === 2 || activeStage === 3
+                    ? "text-neutral-900"
+                    : "text-white"
+                }
+              >
+                {STAGES[activeStage]}
+              </span>
+              <span
+                className={
+                  activeStage === 2 || activeStage === 3
+                    ? "text-neutral-500 font-mono"
+                    : "text-white/65 font-mono"
+                }
+              >
+                0{activeStage + 1} / 05
+              </span>
+            </div>
+
+            <div className="hidden sm:flex items-center justify-between gap-2 mb-2.5 text-[10px] uppercase tracking-[0.2em] font-medium">
               {STAGES.map((label, idx) => {
                 const onPaper = activeStage === 2 || activeStage === 3;
                 const isActive = idx === activeStage;
                 return (
                   <span
                     key={label}
-                    className={`transition-colors duration-300 ${idx > 0 && idx < 4 ? "hidden sm:inline" : ""
-                      } ${onPaper
+                    className={`transition-colors duration-300 ${onPaper
                         ? isActive
                           ? "text-neutral-900 font-semibold"
                           : "text-neutral-400"

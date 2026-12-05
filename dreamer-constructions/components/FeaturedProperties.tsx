@@ -40,7 +40,7 @@ const PROPERTIES: PropertyItem[] = [
     specs: "5 Beds · 6 Baths · 7,150 Sq Ft",
     description:
       "Monolithic white courtyard architecture framing serene water reflections and indoor-outdoor living.",
-    image: "/images/feature/Features_1.jpg",
+    image: "/images/feature/Feature_2.jpg",
   },
   {
     id: "pavilion-horizon",
@@ -73,10 +73,18 @@ export default function FeaturedProperties() {
     () => {
       const mm = gsap.matchMedia();
 
-      // Desktop: Pinned vertical-to-horizontal scroll gallery
+      // Identical pinned horizontal scroll gallery on both mobile (<= 500px+) and desktop
       mm.add(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        () => {
+        {
+          isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        },
+        (context) => {
+          const { isMobile } = context.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
+          };
+
           const pin = pinRef.current;
           const track = trackRef.current;
           if (!pin || !track) return;
@@ -90,7 +98,8 @@ export default function FeaturedProperties() {
             scrollTrigger: {
               trigger: pin,
               start: "top top",
-              end: () => `+=${Math.max(1200, getScrollDistance() * 1.35)}`,
+              end: () =>
+                `+=${Math.max(isMobile ? 1600 : 1400, getScrollDistance() * (isMobile ? 1.8 : 1.35))}`,
               pin: true,
               scrub: 1,
               invalidateOnRefresh: true,
@@ -118,7 +127,6 @@ export default function FeaturedProperties() {
             const revealEls = card.querySelectorAll<HTMLElement>("[data-reveal]");
 
             if (index === 0) {
-              // First property settles as the user scrolls into the pinned section
               gsap.fromTo(
                 imgWrap,
                 { scale: 1.12 },
@@ -136,7 +144,7 @@ export default function FeaturedProperties() {
 
               gsap.fromTo(
                 revealEls,
-                { y: 26, opacity: 0 },
+                { y: 22, opacity: 0 },
                 {
                   y: 0,
                   opacity: 1,
@@ -151,7 +159,6 @@ export default function FeaturedProperties() {
                 }
               );
             } else {
-              // Subsequent properties scale from 1.12 -> 1.0 and reveal staggered text as they enter from the right
               gsap.fromTo(
                 imgWrap,
                 { scale: 1.12 },
@@ -170,7 +177,7 @@ export default function FeaturedProperties() {
 
               gsap.fromTo(
                 revealEls,
-                { y: 26, opacity: 0 },
+                { y: 22, opacity: 0 },
                 {
                   y: 0,
                   opacity: 1,
@@ -189,51 +196,6 @@ export default function FeaturedProperties() {
           });
         }
       );
-
-      // Mobile: Natural vertical flow without pinning
-      mm.add(
-        "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          cardRefs.current.forEach((card, index) => {
-            const imgWrap = imageRefs.current[index];
-            if (!card || !imgWrap) return;
-
-            const revealEls = card.querySelectorAll<HTMLElement>("[data-reveal]");
-
-            gsap.fromTo(
-              imgWrap,
-              { scale: 1.12 },
-              {
-                scale: 1.0,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 90%",
-                  end: "top 25%",
-                  scrub: true,
-                },
-              }
-            );
-
-            gsap.fromTo(
-              revealEls,
-              { y: 22, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                stagger: 0.08,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 82%",
-                  end: "top 40%",
-                  scrub: true,
-                },
-              }
-            );
-          });
-        }
-      );
     },
     { scope: sectionRef }
   );
@@ -246,34 +208,35 @@ export default function FeaturedProperties() {
       ref={sectionRef}
       className="relative z-30 w-full bg-[#F5F3EF] text-neutral-900 select-none"
     >
-      {/* Inner pinned container for desktop horizontal scroll */}
+      {/* Inner pinned container for horizontal scroll on mobile and desktop */}
       <div
         ref={pinRef}
-        className="relative w-full motion-safe:md:h-screen motion-safe:md:overflow-hidden flex flex-col justify-between py-12 md:py-9"
+        className="relative w-full motion-safe:h-screen motion-safe:overflow-hidden flex flex-col justify-between pt-16 pb-6 sm:pt-12 sm:pb-8 md:py-9"
       >
-        {/* Editorial Section Header + Dynamic Counter */}
-        <header className="shrink-0 w-full px-6 sm:px-10 md:px-[7.5vw] pb-5 md:pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-300/80">
+        {/* Editorial Section Header + Dynamic Counter (shown on both mobile and desktop) */}
+        <header className="shrink-0 w-full px-[5vw] md:px-[7.5vw] pb-3.5 md:pb-4 flex items-end justify-between gap-4 border-b border-neutral-300/80">
           <div>
-            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-500">
+            <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.24em] text-neutral-500">
               Curated Portfolio
             </span>
-            <h2 className="mt-1.5 text-3xl sm:text-4xl md:text-[42px] font-semibold tracking-tight text-neutral-900 leading-none">
+            <h2 className="mt-1 text-2xl min-[390px]:text-[28px] sm:text-4xl md:text-[42px] font-semibold tracking-tight text-neutral-900 leading-none">
               Featured Properties
             </h2>
           </div>
 
-          {/* Dynamic Counter (hidden on mobile where all cards scroll vertically) */}
-          <div className="hidden md:flex flex-col items-end gap-2">
+          <div className="flex flex-col items-end gap-1.5 sm:gap-2 shrink-0">
             <div className="flex items-baseline font-light tracking-tight">
-              <span className="text-3xl lg:text-4xl tabular-nums text-neutral-900">
+              <span className="text-2xl sm:text-3xl lg:text-4xl tabular-nums text-neutral-900">
                 {activeCountLabel}
               </span>
-              <span className="mx-2 text-sm text-neutral-400">/</span>
-              <span className="text-sm tabular-nums text-neutral-500">
+              <span className="mx-1.5 sm:mx-2 text-xs sm:text-sm text-neutral-400">
+                /
+              </span>
+              <span className="text-xs sm:text-sm tabular-nums text-neutral-500">
                 {totalCountLabel}
               </span>
             </div>
-            <div className="w-36 h-[1.5px] bg-neutral-300 relative overflow-hidden">
+            <div className="w-20 sm:w-28 md:w-36 h-[1.5px] bg-neutral-300 relative overflow-hidden">
               <div
                 ref={progressBarRef}
                 className="absolute inset-y-0 left-0 w-full bg-neutral-900 origin-left scale-x-0"
@@ -282,11 +245,11 @@ export default function FeaturedProperties() {
           </div>
         </header>
 
-        {/* Horizontal Track (Desktop) / Vertical Stack (Mobile) */}
-        <div className="md:flex-1 md:min-h-0 w-full flex items-center motion-safe:md:overflow-hidden motion-reduce:md:overflow-x-auto">
+        {/* Horizontal Track across Mobile (<= 500px) and Desktop */}
+        <div className="flex-1 min-h-0 w-full flex items-center motion-safe:overflow-hidden motion-reduce:overflow-x-auto">
           <div
             ref={trackRef}
-            className="w-full md:w-max md:h-full flex flex-col md:flex-row md:flex-nowrap items-stretch md:items-center gap-16 sm:gap-20 md:gap-10 lg:gap-14 px-6 sm:px-10 md:px-[7.5vw] pt-10 md:pt-5 pb-4 md:pb-2"
+            className="motion-reduce:w-full motion-reduce:flex-col w-max h-full flex flex-row flex-nowrap items-center gap-5 sm:gap-8 md:gap-10 lg:gap-14 px-[5vw] md:px-[7.5vw] pt-4 md:pt-5 pb-1 md:pb-2"
           >
             {PROPERTIES.map((property, index) => (
               <article
@@ -294,10 +257,10 @@ export default function FeaturedProperties() {
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
-                className="w-full md:w-[85vw] md:h-full shrink-0 flex flex-col justify-between"
+                className="w-[90vw] md:w-[85vw] h-full shrink-0 flex flex-col justify-between"
               >
                 {/* Architectural Photography Frame */}
-                <div className="relative w-full aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-0 overflow-hidden bg-neutral-200">
+                <div className="relative w-full flex-1 min-h-0 overflow-hidden bg-neutral-200">
                   <div
                     ref={(el) => {
                       imageRefs.current[index] = el;
@@ -309,23 +272,18 @@ export default function FeaturedProperties() {
                       alt={`${property.title} in ${property.location}`}
                       fill
                       priority={index === 0}
-                      sizes="(max-width: 767px) 100vw, 85vw"
+                      sizes="(max-width: 767px) 90vw, 85vw"
                       className="object-cover object-center"
                     />
                   </div>
-
-                  {/* Subtle architectural index tag on mobile */}
-                  <span className="md:hidden absolute top-4 left-4 px-3 py-1 bg-black/55 backdrop-blur-sm text-white text-[11px] tracking-[0.2em] font-medium">
-                    {property.number} / {totalCountLabel}
-                  </span>
                 </div>
 
                 {/* Staggered Editorial Details Footer */}
-                <div className="shrink-0 pt-5 md:pt-6 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-300/70 md:border-b-0">
-                  <div className="space-y-1.5 max-w-2xl">
+                <div className="shrink-0 pt-3.5 sm:pt-5 md:pt-6 pb-1 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
+                  <div className="space-y-1 sm:space-y-1.5 max-w-2xl">
                     <div
                       data-reveal
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.2em] text-neutral-500 font-medium"
+                      className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] min-[390px]:text-[11px] sm:text-xs uppercase tracking-[0.18em] text-neutral-500 font-medium"
                     >
                       <span>{property.location}</span>
                       <span className="text-neutral-300">·</span>
@@ -336,7 +294,7 @@ export default function FeaturedProperties() {
 
                     <h3
                       data-reveal
-                      className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-neutral-900"
+                      className="text-xl min-[390px]:text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-neutral-900"
                     >
                       {property.title}
                     </h3>
@@ -349,10 +307,10 @@ export default function FeaturedProperties() {
                     </p>
                   </div>
 
-                  <div className="flex md:flex-col items-baseline md:items-end justify-between gap-3 md:gap-2 pb-3 md:pb-0">
+                  <div className="flex md:flex-col items-baseline md:items-end justify-between gap-3 md:gap-2">
                     <p
                       data-reveal
-                      className="text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-neutral-900 tabular-nums"
+                      className="text-lg min-[390px]:text-xl sm:text-2xl lg:text-[26px] font-medium tracking-tight text-neutral-900 tabular-nums"
                     >
                       {property.price}
                     </p>
@@ -360,13 +318,13 @@ export default function FeaturedProperties() {
                     <a
                       data-reveal
                       href="#explore"
-                      className="group inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] font-semibold text-neutral-900 hover:text-neutral-600 transition-colors"
+                      className="group inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-neutral-900 hover:text-neutral-600 transition-colors"
                     >
                       <span className="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[1px] after:bg-neutral-900 after:origin-left after:transition-transform after:duration-300 group-hover:after:scale-x-75">
                         View Property
                       </span>
                       <svg
-                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
+                        className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1.5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"

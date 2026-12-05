@@ -453,10 +453,10 @@ export default function ConstructionTimeline() {
                   <div
                     key={stage.number}
                     className={`transition-opacity duration-300 ${isActive
-                        ? "opacity-100 text-white font-semibold"
-                        : isDone
-                          ? "opacity-60 text-neutral-300"
-                          : "opacity-35 text-neutral-400"
+                      ? "opacity-100 text-white font-semibold"
+                      : isDone
+                        ? "opacity-60 text-neutral-300"
+                        : "opacity-35 text-neutral-400"
                       }`}
                   >
                     <span className="mr-1.5 font-mono">{stage.number}</span>

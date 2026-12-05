@@ -29,9 +29,9 @@ const CLOUD_FADE =
 
 /* Shared by the building and its cloud bank so both stay locked together */
 const BUILDING_POSITION =
-  "gpu-layer absolute top-[50vh] sm:top-[48vh] md:top-[46vh] left-0 right-0 w-full flex items-start justify-center pointer-events-none";
+  "gpu-layer absolute top-[54vh] min-[501px]:top-[50vh] sm:top-[48vh] md:top-[46vh] left-0 right-0 w-full flex items-start justify-center pointer-events-none";
 const BUILDING_SIZE =
-  "relative w-[100vw] sm:w-[94vw] md:w-[88vw] lg:w-[82vw] max-w-[1550px] aspect-[2600/1600]";
+  "relative w-[158vw] min-[501px]:w-[100vw] sm:w-[94vw] md:w-[88vw] lg:w-[82vw] max-w-[1550px] aspect-[2600/1600]";
 
 const maskStyle = (gradient: string) => ({
   maskImage: gradient,
@@ -87,12 +87,17 @@ export default function CinematicExperience() {
           isDesktop: "(min-width: 768px)",
           isMobile: "(max-width: 767px)",
         },
-        () => {
+        (context) => {
+          const { isMobile } = context.conditions as {
+            isDesktop: boolean;
+            isMobile: boolean;
+          };
+
           const masterTl = gsap.timeline({
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top top",
-              end: "+=3800",
+              end: isMobile ? "+=2600" : "+=3800",
               pin: true,
               scrub: 1,
               anticipatePin: 1,
@@ -109,7 +114,9 @@ export default function CinematicExperience() {
             // Step 2: Building and cloud bank scroll up together and leave
             .to(
               [buildingUnitRef.current, cloudBankRef.current],
-              { yPercent: -155, duration: 2.8, ease: "none" },
+              isMobile
+                ? { y: "-125vh", duration: 2.8, ease: "none" }
+                : { yPercent: -155, duration: 2.8, ease: "none" },
               0
             )
             // Step 3: Reveal DREAMER while the clouds are mid-screen
@@ -180,7 +187,7 @@ export default function CinematicExperience() {
         <div ref={cloudBankRef} className={`${BUILDING_POSITION} z-[15] mix-blend-screen`}>
           <div className={BUILDING_SIZE}>
             <div
-              className="absolute left-1/2 -translate-x-1/2 top-[36%] w-[130vw] h-[60%]"
+              className="absolute left-1/2 -translate-x-1/2 top-[32%] min-[501px]:top-[36%] w-[150vw] min-[501px]:w-[130vw] h-[75%] min-[501px]:h-[60%]"
               style={maskStyle(CLOUD_FADE)}
             >
               <Image
@@ -216,24 +223,24 @@ export default function CinematicExperience() {
         {/* 3. HERO SECTION */}
         <div
           ref={heroContentRef}
-          className="absolute inset-0 flex flex-col items-center justify-start pt-[12vh] sm:pt-[14vh] md:pt-[16vh] text-center px-6 pointer-events-auto z-30"
+          className="absolute inset-0 flex flex-col items-center justify-start pt-[15vh] sm:pt-[14vh] md:pt-[16vh] text-center px-5 min-[501px]:px-6 pointer-events-auto z-30"
         >
           <h1
             ref={heroTitleRef}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold text-neutral-900 tracking-tight leading-[1.08] max-w-5xl"
+            className="text-[36px] min-[390px]:text-[42px] sm:text-6xl md:text-7xl lg:text-[76px] font-bold text-neutral-900 tracking-tight leading-[1.08] max-w-5xl"
           >
             Find What Moves You
           </h1>
           <p
             ref={heroSubRef}
-            className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl text-neutral-700/90 font-normal tracking-wide max-w-xl"
+            className="mt-3 sm:mt-4 text-sm min-[390px]:text-base sm:text-lg md:text-xl text-neutral-700/90 font-normal tracking-wide max-w-xs min-[501px]:max-w-xl"
           >
             Expert agents. Real estate. A clear path to find what moves you.
           </p>
-          <div ref={heroCtaRef} className="mt-6 sm:mt-7 flex items-center justify-center">
+          <div ref={heroCtaRef} className="mt-5 sm:mt-7 flex items-center justify-center">
             <a
               href="#explore"
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-neutral-900 text-white text-xs sm:text-sm font-medium tracking-wide shadow-md hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95"
+              className="group inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-neutral-900 text-white text-xs sm:text-sm font-medium tracking-wide shadow-md hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95"
             >
               <span>Real Estate</span>
               <svg
@@ -256,14 +263,14 @@ export default function CinematicExperience() {
         {/* 4. THE DREAMER LOGO REVEAL */}
         <div
           ref={logoSectionRef}
-          className="gpu-layer absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none z-40 opacity-0"
+          className="gpu-layer absolute inset-0 flex flex-col items-center justify-center text-center px-4 min-[501px]:px-6 pointer-events-none z-40 opacity-0"
         >
           <div className="relative z-10 flex flex-col items-center justify-center">
             <h2
               ref={findLogoTextRef}
               className={`${premiumFont.className} uppercase whitespace-nowrap select-none drop-shadow-[0_8px_24px_rgba(255,255,255,0.55)]`}
               style={{
-                fontSize: "min(14vw, 270px)",
+                fontSize: "clamp(48px, 14.5vw, 270px)",
                 lineHeight: 1.1,
                 padding: "0 0.06em",
                 backgroundImage: WORD_FILL,
@@ -278,8 +285,8 @@ export default function CinematicExperience() {
             >
               Dreamer
             </h2>
-            <div ref={logoSubtitleRef} className="mt-4 sm:mt-6 flex flex-col items-center gap-2">
-              <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold uppercase text-neutral-900/90 tracking-[0.2em] font-sans">
+            <div ref={logoSubtitleRef} className="mt-3 sm:mt-6 flex flex-col items-center gap-2">
+              <p className="text-lg min-[390px]:text-xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold uppercase text-neutral-900/90 tracking-[0.2em] font-sans">
                 Real Estate
               </p>
             </div>
