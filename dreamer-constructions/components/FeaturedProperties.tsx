@@ -40,7 +40,7 @@ const PROPERTIES: PropertyItem[] = [
     specs: "5 Beds · 6 Baths · 7,150 Sq Ft",
     description:
       "Monolithic white courtyard architecture framing serene water reflections and indoor-outdoor living.",
-    image: "/images/feature/Feature_2.jpg",
+    image: "/images/feature/Features_1.jpg",
   },
   {
     id: "pavilion-horizon",

@@ -24,7 +24,7 @@ body {
 
 /* Custom utility for text clip with building image */
 .text-clip-building {
-  background-image: url("/images/building-text-fill.webp");
+  background-image: url("/images/building-text-fill.jpg");
   background-size: cover;
   background-position: 50% 45%;
   background-repeat: no-repeat;

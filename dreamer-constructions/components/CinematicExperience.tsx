@@ -14,7 +14,7 @@ const premiumFont = Playfair_Display({ subsets: ["latin"], weight: "900" });
 /* Picture inside the word. The gradient underneath fills the transparent parts
    of the photo, so every letter stays fully visible. */
 const WORD_FILL =
-  'url("/images/building-text-fill.JPG"), linear-gradient(to bottom, #0f172a 0%, #3b2f2a 55%, #8a6a4f 100%)';
+  'url("/images/building-text-fill.jpg"), linear-gradient(to bottom, #0f172a 0%, #3b2f2a 55%, #8a6a4f 100%)';
 const WORD_START = "50% 5%, 0% 0%";
 const WORD_END = "50% 60%, 0% 0%";
 
