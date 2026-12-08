@@ -191,38 +191,38 @@ export default function HouseToPlanTransformation() {
             },
           });
 
-        // 1. Push into the house
+        // 1. Push deep inside the house before revealing the blueprint
         tl.to(exteriorCaptionRef.current, { y: -24, autoAlpha: 0, duration: 0.7 }, 0.1)
           .fromTo(
             exteriorLayerRef.current,
             { scale: 1, transformOrigin: EXTERIOR_FOCUS },
-            { scale: 1.45, duration: 2.6, ease: "power1.in" },
+            { scale: 2.15, duration: 2.75, ease: "power1.inOut" },
             0
           )
 
-          // 2. Exterior dims while the transparent plan draws itself over the house
-          .to(exteriorLayerRef.current, { opacity: 0.22, duration: 1.2 }, 1.1)
+          // 2. Exterior dims while the transparent plan draws itself over the zoomed house
+          .to(exteriorLayerRef.current, { opacity: 0.18, duration: 1.1 }, 1.45)
           .fromTo(
             blueprintOverlayRef.current,
             { autoAlpha: 0, clipPath: "inset(50% 50% 50% 50%)" },
-            { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power2.out" },
-            1.1
+            { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.out" },
+            1.45
           )
           .fromTo(
             overlayFrameRef.current,
-            { scale: 1.18 },
-            { scale: 1, duration: 1.5, ease: "power2.out" },
-            1.1
+            { scale: 1.22 },
+            { scale: 1, duration: 1.35, ease: "power2.out" },
+            1.45
           )
 
           // 3. Paper plan wipes across, line for line over the overlay
           .fromTo(
             floorplanLayerRef.current,
             { autoAlpha: 1, clipPath: "inset(0% 100% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power1.inOut" },
-            2.7
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "power1.inOut" },
+            2.8
           )
-          .set([exteriorLayerRef.current, blueprintOverlayRef.current], { autoAlpha: 0 }, 3.6);
+          .set([exteriorLayerRef.current, blueprintOverlayRef.current], { autoAlpha: 0 }, 3.65);
 
         // 4. Rooms, one at a time
         const roomStart = 3.65;

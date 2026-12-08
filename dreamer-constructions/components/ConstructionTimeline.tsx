@@ -207,17 +207,12 @@ export default function ConstructionTimeline() {
         ref={pinRef}
         className="relative w-full h-screen overflow-hidden"
       >
-        {/* Soft backdrop that fills the sides of very wide screens */}
-        <div className="absolute inset-0">
-          <Image src={IMAGES.land} alt="" fill sizes="50vw" className="scale-110 object-cover blur-xl" />
-        </div>
-
-        {/* Locked 1376:768 stage: all layers share exact coordinates. It covers normal
-            screens, stays nearly full height on wide ones so nothing is cut off,
-            and uses a larger, centred crop with faded edges on portrait screens. */}
+        {/* Locked 1376:768 stage: all layers share exact coordinates. Covers full width
+            without blurred sidebars on landscape/wide screens, and uses a larger
+            centred crop on portrait screens. */}
         <div
           ref={sceneRef}
-          className="absolute aspect-[1376/768] will-change-transform w-[min(max(100vw,100vh*1376/768),104vh*1376/768)] left-[calc((100vw-min(max(100vw,100vh*1376/768),104vh*1376/768))/2)] top-[calc((100vh-min(max(100vh,100vw*768/1376),104vh))/2)] [@media(min-aspect-ratio:187/100)]:[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] portrait:w-[230vw] portrait:left-[-65vw] portrait:top-[30vh] portrait:[mask-image:linear-gradient(to_bottom,transparent,black_10%,black_88%,transparent)]"
+          className="absolute aspect-[1376/768] will-change-transform w-[max(100vw,calc(100vh*1376/768))] left-[calc((100vw-max(100vw,100vh*1376/768))/2)] top-[calc((100vh-max(100vh,100vw*768/1376))/2)] portrait:w-[230vw] portrait:left-[-65vw] portrait:top-[30vh] portrait:[mask-image:linear-gradient(to_bottom,transparent,black_10%,black_88%,transparent)]"
         >
           {/* LAYER 1: EMPTY LAND BACKGROUND */}
           <Image
