@@ -161,8 +161,7 @@ export default function CinematicExperience() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top"
-            quality={95}
+            unoptimized
           />
           <div className="absolute inset-0 bg-gradient-to-b from-sky-400/15 via-transparent to-transparent pointer-events-none" />
         </div>
